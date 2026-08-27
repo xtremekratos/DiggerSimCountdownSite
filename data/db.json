@@ -1,0 +1,13 @@
+{
+  "countdown": {
+    "label": "Digger Sim — Release",
+    "targetDateTime": "2026-09-14T13:00:00.000Z"
+  },
+  "categories": [
+    {
+      "id": "cat-general",
+      "name": "General",
+      "todos": []
+    }
+  ]
+}

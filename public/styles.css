@@ -1,0 +1,324 @@
+:root {
+  --bg: #0b0d14;
+  --bg-panel: #141824;
+  --bg-panel-2: #1b2030;
+  --border: #2a2f42;
+  --accent: #5eead4;
+  --accent-2: #f472b6;
+  --text: #e7e9ee;
+  --text-dim: #8a8fa3;
+  --done: #4b5163;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.icon-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.4rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover { background: var(--bg-panel-2); }
+
+#editBtn {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 50;
+}
+
+header#countdownSection {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+
+.countdown-label {
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+.countdown-clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.clock-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 6rem;
+}
+
+.clock-unit span {
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.clock-unit small {
+  font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 0.3rem;
+}
+
+.clock-sep {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  color: var(--text-dim);
+  transform: translateY(-0.6rem);
+}
+
+.countdown-clock.expired .clock-unit span {
+  background: linear-gradient(180deg, #ffffff, var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+main#categories {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.category {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.4rem 1.6rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.category-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.category-counts {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+.category-counts b { color: var(--text); }
+
+.category-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 640px) {
+  .category-body { grid-template-columns: 1fr; }
+}
+
+.col h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  margin: 0 0 0.6rem;
+}
+
+.todo-col h3 { color: var(--accent); }
+.done-col h3 { color: var(--text-dim); }
+
+.col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 2rem;
+}
+
+.col li {
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: background 0.15s, transform 0.1s;
+}
+.col li:hover { background: #232a3d; }
+.col li:active { transform: scale(0.98); }
+
+.done-col li {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+.empty-hint {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal-overlay.hidden { display: none; }
+
+.modal {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  width: min(560px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 1.6rem 1.8rem 2rem;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.1rem;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal-section {
+  border-top: 1px solid var(--border);
+  padding-top: 1.2rem;
+  margin-top: 1.2rem;
+}
+.modal-section:first-of-type { border-top: none; margin-top: 0.5rem; }
+
+.modal-section h3 {
+  margin: 0 0 0.8rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.modal label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin-bottom: 0.8rem;
+}
+
+.modal input[type="text"],
+.modal input[type="datetime-local"],
+.modal select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--bg-panel-2);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.primary-btn, .inline-form button {
+  background: var(--accent);
+  color: #06231f;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.primary-btn:hover, .inline-form button:hover { opacity: 0.85; }
+
+.inline-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+.inline-form input, .inline-form select {
+  flex: 1;
+  min-width: 120px;
+}
+
+.manage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.manage-row:last-child { border-bottom: none; }
+
+.manage-row .name {
+  flex: 1;
+}
+.manage-row .name.done-text {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.danger-btn {
+  background: transparent;
+  border: 1px solid #7a3040;
+  color: #f87171;
+  border-radius: 0.4rem;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.danger-btn:hover { background: #2a1620; }
+
+.tiny-note {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digger Sim Countdown</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<button id="editBtn" class="icon-btn" title="Edit">⚙</button>
+
+<header id="countdownSection">
+  <div id="countdownLabel" class="countdown-label">Loading…</div>
+  <div class="countdown-clock">
+    <div class="clock-unit"><span id="cd-days">00</span><small>days</small></div>
+    <div class="clock-sep">:</div>
+    <div class="clock-unit"><span id="cd-hours">00</span><small>hours</small></div>
+    <div class="clock-sep">:</div>
+    <div class="clock-unit"><span id="cd-mins">00</span><small>min</small></div>
+    <div class="clock-sep">:</div>
+    <div class="clock-unit"><span id="cd-secs">00</span><small>sec</small></div>
+  </div>
+</header>
+
+<main id="categories"></main>
+
+<div id="modalOverlay" class="modal-overlay hidden">
+  <div class="modal">
+    <button id="closeModalBtn" class="icon-btn close-btn" title="Close">✕</button>
+    <h2>Edit Countdown &amp; Todos</h2>
+
+    <section class="modal-section">
+      <h3>Countdown</h3>
+      <label>Label
+        <input type="text" id="labelInput" placeholder="Digger Sim — Release" />
+      </label>
+      <label>Release date &amp; time
+        <input type="datetime-local" id="targetInput" />
+      </label>
+      <button id="saveCountdownBtn" class="primary-btn">Save Countdown</button>
+    </section>
+
+    <section class="modal-section">
+      <h3>Categories</h3>
+      <div id="categoryManageList"></div>
+      <div class="inline-form">
+        <input type="text" id="newCategoryInput" placeholder="New category name" />
+        <button id="addCategoryBtn">Add Category</button>
+      </div>
+    </section>
+
+    <section class="modal-section">
+      <h3>Add Todo</h3>
+      <div class="inline-form">
+        <select id="todoCategorySelect"></select>
+        <input type="text" id="newTodoInput" placeholder="Todo text" />
+        <button id="addTodoBtn">Add Todo</button>
+      </div>
+    </section>
+
+    <section class="modal-section">
+      <h3>Manage Todos</h3>
+      <div id="todoManageList"></div>
+    </section>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
