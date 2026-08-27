@@ -4,9 +4,22 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Digger Sim Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700..900&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="boltGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#e8e8e8" />
+      <stop offset="55%" stop-color="#9a9a9a" />
+      <stop offset="100%" stop-color="#5a5a5a" />
+    </radialGradient>
+  </defs>
+</svg>
 
 <div class="hazard-bar"></div>
 
@@ -21,16 +34,41 @@
   <div id="countdownLabel" class="countdown-label">Loading…</div>
   <div class="countdown-clock">
     <div class="clock-unit"><span id="cd-days">00</span><small>days</small></div>
-    <div class="clock-sep">:</div>
+    <div class="clock-sep">
+      <svg class="bolt-icon" viewBox="0 0 100 100">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#boltGrad)" stroke="#1a1a1a" stroke-width="4"/>
+        <circle cx="50" cy="50" r="28" fill="#3a3a3a" stroke="#141414" stroke-width="3"/>
+        <rect x="44" y="24" width="12" height="52" rx="2" fill="#141414"/>
+        <rect x="24" y="44" width="52" height="12" rx="2" fill="#141414"/>
+      </svg>
+    </div>
     <div class="clock-unit"><span id="cd-hours">00</span><small>hours</small></div>
-    <div class="clock-sep">:</div>
+    <div class="clock-sep">
+      <svg class="bolt-icon" viewBox="0 0 100 100">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#boltGrad)" stroke="#1a1a1a" stroke-width="4"/>
+        <circle cx="50" cy="50" r="28" fill="#3a3a3a" stroke="#141414" stroke-width="3"/>
+        <rect x="44" y="24" width="12" height="52" rx="2" fill="#141414"/>
+        <rect x="24" y="44" width="52" height="12" rx="2" fill="#141414"/>
+      </svg>
+    </div>
     <div class="clock-unit"><span id="cd-mins">00</span><small>min</small></div>
-    <div class="clock-sep">:</div>
+    <div class="clock-sep">
+      <svg class="bolt-icon" viewBox="0 0 100 100">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="url(#boltGrad)" stroke="#1a1a1a" stroke-width="4"/>
+        <circle cx="50" cy="50" r="28" fill="#3a3a3a" stroke="#141414" stroke-width="3"/>
+        <rect x="44" y="24" width="12" height="52" rx="2" fill="#141414"/>
+        <rect x="24" y="44" width="52" height="12" rx="2" fill="#141414"/>
+      </svg>
+    </div>
     <div class="clock-unit"><span id="cd-secs">00</span><small>sec</small></div>
   </div>
 </header>
 
+<div id="vehicleLaneTop" class="vehicle-lane"></div>
+
 <main id="categories"></main>
+
+<div id="vehicleLaneBottom" class="vehicle-lane vehicle-lane-bottom"></div>
 
 <div id="modalOverlay" class="modal-overlay hidden">
   <div class="modal">
@@ -83,6 +121,7 @@
 </div>
 
 <script src="sounds.js"></script>
+<script src="vehicles.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
