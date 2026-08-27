@@ -224,7 +224,61 @@ document.getElementById('addTodoBtn').addEventListener('click', () => {
   input.value = '';
 });
 
+// ---------- Hourly chime ----------
+
+const muteBtn = document.getElementById('muteBtn');
+const muteCheckbox = document.getElementById('muteCheckbox');
+const soundBanner = document.getElementById('soundBanner');
+let audioUnlocked = false;
+
+function refreshMuteUI() {
+  const muted = Sounds.isMuted();
+  muteBtn.textContent = muted ? '🔇' : '🔊';
+  muteBtn.title = muted ? 'Unmute hourly chime' : 'Mute hourly chime';
+  muteCheckbox.checked = muted;
+}
+
+function setMuted(val) {
+  Sounds.setMuted(val);
+  refreshMuteUI();
+}
+
+muteBtn.addEventListener('click', () => setMuted(!Sounds.isMuted()));
+muteCheckbox.addEventListener('change', () => setMuted(muteCheckbox.checked));
+document.getElementById('testChimeBtn').addEventListener('click', () => {
+  Sounds.unlock();
+  Sounds.playRandom();
+});
+
+function unlockAudioOnce() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  Sounds.unlock();
+  soundBanner.classList.add('hidden');
+}
+document.body.addEventListener('click', unlockAudioOnce, { once: true });
+document.body.addEventListener('keydown', unlockAudioOnce, { once: true });
+
+// Show the "click to enable sound" hint if the page has been sitting idle
+// (browsers block audio until there's been a user gesture on the page).
+setTimeout(() => {
+  if (!audioUnlocked) soundBanner.classList.remove('hidden');
+}, 4000);
+
+function scheduleHourlyChime() {
+  const now = new Date();
+  const next = new Date(now);
+  next.setHours(now.getHours() + 1, 0, 0, 0);
+  const delay = next.getTime() - now.getTime();
+  setTimeout(() => {
+    Sounds.playRandom();
+    scheduleHourlyChime();
+  }, delay);
+}
+
 // ---------- Init ----------
+
+refreshMuteUI();
 
 fetchState().then(() => {
   tickCountdown();
@@ -232,3 +286,4 @@ fetchState().then(() => {
 });
 
 setInterval(fetchState, POLL_INTERVAL_MS);
+scheduleHourlyChime();
